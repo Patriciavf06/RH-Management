@@ -1,22 +1,26 @@
 # RH-Management
-Rh_management
-Présentation du projet
+
+*Présentation du projet*
+
 Rh_management est une application web de gestion des ressources humaines destinée aux PME. Elle vise à centraliser et simplifier les principales opérations administratives liées à la gestion du personnel : recrutement, paie, gestion des contrats, affectations et suivi des activités RH.
 
-Le projet est réalisé dans le cadre d'un travail collaboratif en équipe de trois personnes.
+Le projet est réalisé dans le cadre d'un travail collaboratif en équipe de trois étudidiants de l'ENSPD à savoir : BENGA PATRICIA; ESIMINGANA FRANCK et NGUEFFACK ANAELLE.
 
-Modules fonctionnels — V1
+Modules fonctionnels (V1)
+
 1. Gestion des utilisateurs et des accès
 Création des comptes employés par le RH.
 Génération automatique de mots de passe temporaires.
 Modification obligatoire du mot de passe à la première connexion.
 Gestion des rôles et des droits d'accès.
+
 2. Recrutement
 Publication des offres d'emploi.
 Soumission des candidatures par les candidats.
 Consultation et évaluation des candidatures par le RH.
 Présélection ou rejet des candidatures.
 Planification des entretiens et enregistrement de leurs résultats.
+
 3. Paie et rémunération
 Définition des périodes de paie.
 Saisie des composants salariaux : salaire de base, primes, indemnités, retenues et autres éléments.
@@ -25,11 +29,13 @@ Génération des bulletins de paie individuels.
 Validation globale des périodes de paie par le RH.
 Publication des bulletins après validation.
 Consultation des bulletins par les employés.
+
 4. Gestion administrative du personnel
 Gestion des contrats de travail.
 Suivi des contrats arrivant à expiration.
 Gestion des affectations des employés.
 Gestion des demandes de permission et de leur suivi.
+
 5. Tableau de bord
 Suivi des effectifs.
 Suivi des candidatures et des offres d'emploi.
