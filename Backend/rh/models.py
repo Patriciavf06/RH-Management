@@ -1,0 +1,281 @@
+# This is an auto-generated Django model module.
+# You'll have to do the following manually to clean this up:
+#   * Rearrange models' order
+#   * Make sure each model has one field with primary_key=True
+#   * Make sure each ForeignKey and OneToOneField has `on_delete` set to the desired behavior
+#   * Remove `managed = False` lines if you wish to allow Django to create, modify, and delete the table
+# Feel free to rename the models, but don't rename db_table values or field names.
+from django.db import models
+
+
+class Affectations(models.Model):
+    id_affectation = models.BigAutoField(primary_key=True)
+    id_employe = models.ForeignKey('Employes', models.DO_NOTHING, db_column='id_employe')
+    id_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='id_service')
+    date_debut = models.DateField()
+    date_fin = models.DateField(blank=True, null=True)
+    motif = models.TextField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'affectations'
+
+
+class BesoinsPersonnel(models.Model):
+    id_besoin = models.BigAutoField(primary_key=True)
+    id_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='id_service')
+    exprime_par = models.ForeignKey('Employes', models.DO_NOTHING, db_column='exprime_par')
+    intitule_poste = models.CharField(max_length=150)
+    nombre_postes = models.IntegerField()
+    justification = models.TextField(blank=True, null=True)
+    date_demande = models.DateField()
+    statut = models.CharField(max_length=20)
+    analyse_rh = models.TextField(blank=True, null=True)
+    traite_par = models.ForeignKey('ResponsablesRh', models.DO_NOTHING, db_column='traite_par', blank=True, null=True)
+    date_decision = models.DateField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'besoins_personnel'
+
+
+class BulletinsPaie(models.Model):
+    id_bulletin = models.BigAutoField(primary_key=True)
+    id_employe = models.ForeignKey('Employes', models.DO_NOTHING, db_column='id_employe')
+    id_periode = models.ForeignKey('PeriodesPaie', models.DO_NOTHING, db_column='id_periode')
+    salaire_brut = models.DecimalField(max_digits=14, decimal_places=2)
+    total_primes = models.DecimalField(max_digits=14, decimal_places=2)
+    total_heures_sup = models.DecimalField(max_digits=14, decimal_places=2)
+    total_retenues = models.DecimalField(max_digits=14, decimal_places=2)
+    total_cotisations = models.DecimalField(max_digits=14, decimal_places=2)
+    salaire_net = models.DecimalField(max_digits=14, decimal_places=2)
+    statut = models.CharField(max_length=20)
+    date_generation = models.DateTimeField()
+    genere_par = models.ForeignKey('ResponsablesRh', models.DO_NOTHING, db_column='genere_par', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'bulletins_paie'
+        unique_together = (('id_employe', 'id_periode'),)
+
+
+class Candidats(models.Model):
+    id_candidat = models.BigAutoField(primary_key=True)
+    nom = models.CharField(max_length=100)
+    prenom = models.CharField(max_length=100)
+    email = models.CharField(unique=True, max_length=254)
+    telephone = models.CharField(max_length=30, blank=True, null=True)
+    cv_url = models.TextField(blank=True, null=True)
+    lettre_motivation = models.TextField(blank=True, null=True)
+    date_creation = models.DateTimeField()
+
+    class Meta:
+        managed = False
+        db_table = 'candidats'
+
+
+class Candidatures(models.Model):
+    id_candidature = models.BigAutoField(primary_key=True)
+    id_offre = models.ForeignKey('OffresEmploi', models.DO_NOTHING, db_column='id_offre')
+    id_candidat = models.ForeignKey(Candidats, models.DO_NOTHING, db_column='id_candidat')
+    date_candidature = models.DateTimeField()
+    etape = models.CharField(max_length=30)
+    commentaire_rh = models.TextField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'candidatures'
+        unique_together = (('id_offre', 'id_candidat'),)
+
+
+class Comptes(models.Model):
+    id_compte = models.BigAutoField(primary_key=True)
+    email = models.CharField(unique=True, max_length=254)
+    mot_de_passe_hash = models.TextField()
+    actif = models.BooleanField()
+    date_creation = models.DateTimeField()
+    derniere_connexion = models.DateTimeField(blank=True, null=True)
+    id_role = models.ForeignKey('Roles', models.DO_NOTHING, db_column='id_role')
+    id_employe = models.OneToOneField('Employes', models.DO_NOTHING, db_column='id_employe', blank=True, null=True)
+    id_candidat = models.OneToOneField(Candidats, models.DO_NOTHING, db_column='id_candidat', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'comptes'
+
+
+class Contrats(models.Model):
+    id_contrat = models.BigAutoField(primary_key=True)
+    id_employe = models.ForeignKey('Employes', models.DO_NOTHING, db_column='id_employe')
+    type_contrat = models.CharField(max_length=30)
+    date_debut = models.DateField()
+    date_fin = models.DateField(blank=True, null=True)
+    salaire_contractuel = models.DecimalField(max_digits=14, decimal_places=2)
+    statut = models.CharField(max_length=20)
+    document_url = models.TextField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'contrats'
+
+
+class DroitsAcces(models.Model):
+    id_droit = models.BigAutoField(primary_key=True)
+    code = models.CharField(unique=True, max_length=100)
+    description = models.TextField()
+
+    class Meta:
+        managed = False
+        db_table = 'droits_acces'
+
+
+class ElementsPaie(models.Model):
+    id_element = models.BigAutoField(primary_key=True)
+    id_bulletin = models.ForeignKey(BulletinsPaie, models.DO_NOTHING, db_column='id_bulletin')
+    categorie = models.CharField(max_length=20)
+    libelle = models.CharField(max_length=150)
+    montant = models.DecimalField(max_digits=14, decimal_places=2)
+    commentaire = models.TextField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'elements_paie'
+
+
+class Employes(models.Model):
+    id_employe = models.BigAutoField(primary_key=True)
+    matricule = models.CharField(unique=True, max_length=30)
+    nom = models.CharField(max_length=100)
+    prenom = models.CharField(max_length=100)
+    email = models.CharField(unique=True, max_length=254)
+    telephone = models.CharField(max_length=30, blank=True, null=True)
+    adresse = models.TextField(blank=True, null=True)
+    date_naissance = models.DateField(blank=True, null=True)
+    date_embauche = models.DateField()
+    salaire_base = models.DecimalField(max_digits=14, decimal_places=2)
+    statut = models.CharField(max_length=20)
+    id_service = models.ForeignKey('Services', models.DO_NOTHING, db_column='id_service', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'employes'
+
+
+class Entretiens(models.Model):
+    id_entretien = models.BigAutoField(primary_key=True)
+    id_candidature = models.ForeignKey(Candidatures, models.DO_NOTHING, db_column='id_candidature')
+    date_heure = models.DateTimeField()
+    lieu_ou_lien = models.TextField(blank=True, null=True)
+    type_entretien = models.CharField(max_length=20)
+    statut = models.CharField(max_length=20)
+    decision = models.CharField(max_length=20, blank=True, null=True)
+    commentaire = models.TextField(blank=True, null=True)
+    planifie_par = models.ForeignKey('ResponsablesRh', models.DO_NOTHING, db_column='planifie_par', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'entretiens'
+
+
+class HeuresSup(models.Model):
+    id_heure_sup = models.BigAutoField(primary_key=True)
+    id_employe = models.ForeignKey(Employes, models.DO_NOTHING, db_column='id_employe')
+    id_periode = models.ForeignKey('PeriodesPaie', models.DO_NOTHING, db_column='id_periode')
+    nombre_heures = models.DecimalField(max_digits=7, decimal_places=2)
+    taux_majoration = models.DecimalField(max_digits=5, decimal_places=2)
+    montant = models.DecimalField(max_digits=14, decimal_places=2)
+    statut = models.CharField(max_length=20)
+    declare_par = models.ForeignKey(Employes, models.DO_NOTHING, db_column='declare_par', related_name='heuressup_declare_par_set', blank=True, null=True)
+    valide_par = models.ForeignKey(Employes, models.DO_NOTHING, db_column='valide_par', related_name='heuressup_valide_par_set', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'heures_sup'
+
+
+class OffresEmploi(models.Model):
+    id_offre = models.BigAutoField(primary_key=True)
+    titre = models.CharField(max_length=150)
+    description = models.TextField()
+    profil_recherche = models.TextField(blank=True, null=True)
+    type_contrat = models.CharField(max_length=30, blank=True, null=True)
+    date_publication = models.DateField(blank=True, null=True)
+    date_limite = models.DateField(blank=True, null=True)
+    statut = models.CharField(max_length=20)
+    date_creation = models.DateTimeField()
+    cree_par = models.ForeignKey('ResponsablesRh', models.DO_NOTHING, db_column='cree_par', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'offres_emploi'
+
+
+class PeriodesPaie(models.Model):
+    id_periode = models.BigAutoField(primary_key=True)
+    annee = models.SmallIntegerField()
+    mois = models.SmallIntegerField()
+    date_debut = models.DateField()
+    date_fin = models.DateField()
+    statut = models.CharField(max_length=20)
+    ouverte_par = models.ForeignKey('ResponsablesRh', models.DO_NOTHING, db_column='ouverte_par', blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'periodes_paie'
+        unique_together = (('annee', 'mois'),)
+
+
+class Permissions(models.Model):
+    id_permission = models.BigAutoField(primary_key=True)
+    id_employe = models.ForeignKey(Employes, models.DO_NOTHING, db_column='id_employe')
+    type_permission = models.CharField(max_length=50)
+    date_debut = models.DateField()
+    date_fin = models.DateField()
+    motif = models.TextField(blank=True, null=True)
+    statut = models.CharField(max_length=20)
+    traitee_par = models.ForeignKey(Employes, models.DO_NOTHING, db_column='traitee_par', related_name='permissions_traitee_par_set', blank=True, null=True)
+    date_decision = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'permissions'
+
+
+class ResponsablesRh(models.Model):
+    id_employe = models.OneToOneField(Employes, models.DO_NOTHING, db_column='id_employe', primary_key=True)
+    fonction = models.CharField(max_length=100)
+
+    class Meta:
+        managed = False
+        db_table = 'responsables_rh'
+
+
+class Roles(models.Model):
+    id_role = models.BigAutoField(primary_key=True)
+    nom = models.CharField(unique=True, max_length=50)
+    description = models.TextField(blank=True, null=True)
+
+    class Meta:
+        managed = False
+        db_table = 'roles'
+
+
+class RolesDroits(models.Model):
+    pk = models.CompositePrimaryKey('id_role', 'id_droit')
+    id_role = models.ForeignKey(Roles, models.DO_NOTHING, db_column='id_role')
+    id_droit = models.ForeignKey(DroitsAcces, models.DO_NOTHING, db_column='id_droit')
+
+    class Meta:
+        managed = False
+        db_table = 'roles_droits'
+
+
+class Services(models.Model):
+    id_service = models.BigAutoField(primary_key=True)
+    nom = models.CharField(unique=True, max_length=100)
+    description = models.TextField(blank=True, null=True)
+    actif = models.BooleanField()
+
+    class Meta:
+        managed = False
+        db_table = 'services'
