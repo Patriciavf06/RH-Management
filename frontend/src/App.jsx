@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import ProtectedLayout from './components/ProtectedLayout'
 import LoginPage from './pages/LoginPage'
@@ -44,4 +44,12 @@ function AppRoutes() {
     <Route path="*" element={<Navigate to={user ? (user.role==='Candidat'?'/recrutement/offres':user.role==='Employé'?'/mon-espace':'/') : '/connexion'} replace/>}/>
   </Routes>
 }
-export default function App(){return <BrowserRouter><AuthProvider><AppRoutes/></AuthProvider></BrowserRouter>}
+export default function App(){
+  return (
+    <HashRouter>
+      <AuthProvider>
+        <AppRoutes/>
+      </AuthProvider>
+    </HashRouter>
+  )
+}
